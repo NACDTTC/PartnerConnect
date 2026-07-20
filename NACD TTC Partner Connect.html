@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner Connect | NACD Texas TriCities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #13294B;
+    --blue: #27509E;
+    --yellow: #FFC600;
+    --green: #007681;
+    --bg: #F5F6F9;
+    --card: #FFFFFF;
+    --ink: #1C2434;
+    --muted: #5A6577;
+    --line: #E1E5EC;
+    --radius: 10px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+  body {
+    font-family: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 20px 24px;
+  }
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wordmark {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+  .wordmark span { color: var(--yellow); }
+  .header-tag {
+    font-size: 0.85rem;
+    color: #C7D0E0;
+  }
+
+  /* ---------- Hero / search ---------- */
+  .hero {
+    background: linear-gradient(180deg, var(--navy) 0%, #1A3660 100%);
+    color: #fff;
+    padding: 44px 24px 56px;
+  }
+  .hero-inner { max-width: 880px; margin: 0 auto; }
+  h1 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    line-height: 1.15;
+    max-width: 22ch;
+  }
+  .hero p.sub {
+    margin-top: 10px;
+    color: #C7D0E0;
+    max-width: 58ch;
+  }
+  .searchwrap {
+    margin-top: 26px;
+    position: relative;
+  }
+  #searchbox {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1.1rem;
+    padding: 16px 18px;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    outline: none;
+    color: var(--ink);
+  }
+  #searchbox:focus { border-color: var(--yellow); }
+  .chips {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.30);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .chip:hover, .chip:focus-visible { background: rgba(255,198,0,0.25); border-color: var(--yellow); }
+  .chip:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+  /* ---------- Company size selector ---------- */
+  .size-row {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .size-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #C7D0E0;
+    margin-right: 4px;
+  }
+  .size-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 7px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .size-btn:hover { border-color: var(--yellow); }
+  .size-btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .size-btn.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--navy);
+  }
+
+  /* ---------- Results ---------- */
+  main {
+    max-width: 880px;
+    margin: -28px auto 0;
+    padding: 0 24px 64px;
+  }
+  .status {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 22px 2px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .tier-label {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin: 26px 2px 10px;
+  }
+  .tier-label.strategic { color: var(--navy); }
+  .tier-label.corporate { color: var(--green); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .pcard {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pcard.strategic { border-left: 5px solid var(--yellow); }
+  .pcard.corporate { border-left: 5px solid var(--green); }
+  .badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .badge.strategic { background: var(--yellow); color: var(--navy); }
+  .badge.corporate { background: #E0F0F1; color: var(--green); }
+  .fit-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: #E0F0F1;
+    border-radius: 4px;
+    padding: 2px 8px;
+    width: fit-content;
+  }
+  .cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    padding-right: 90px;
+  }
+  .pname {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .blurb { font-size: 0.92rem; color: var(--muted); }
+  .contact {
+    font-size: 0.88rem;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+  .contact strong { color: var(--ink); }
+  .actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .btn {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    text-align: center;
+  }
+  .btn.primary { background: var(--navy); color: #fff; }
+  .btn.primary:hover { background: var(--blue); }
+  .alt-contact {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .alt-contact a { color: var(--blue); text-decoration: none; }
+  .alt-contact a:hover { text-decoration: underline; }
+  .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .no-match {
+    background: #FFF8E1;
+    border: 1px solid #F0DFA0;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 22px;
+    font-size: 0.95rem;
+  }
+  .no-match a { color: var(--blue); }
+  .hidden { display: none; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 22px 24px 34px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  footer a { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="wordmark">NACD Texas TriCities <span>|</span> Partner Connect</div>
+    <div class="header-tag">A member benefit of the Texas TriCities Chapter</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>What's on your board's agenda?</h1>
+    <p class="sub">Describe the issue in your own words. We'll connect you with the chapter partner who has that expertise, right now.</p>
+    <div class="searchwrap">
+      <input id="searchbox" type="text" autocomplete="off"
+        placeholder="e.g. We had a cyber incident and need help with disclosure..."
+        aria-label="Describe your issue to find a matching partner">
+    </div>
+    <div class="chips" id="chips" aria-label="Common topics"></div>
+    <div class="size-row" role="group" aria-label="Company size (optional)">
+      <span class="size-label">Company size (optional):</span>
+      <button class="size-btn" type="button" data-size="private">Private / founder-led</button>
+      <button class="size-btn" type="button" data-size="middle">Middle market</button>
+      <button class="size-btn" type="button" data-size="enterprise">Large cap / enterprise</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="status" id="status">All chapter partners</div>
+  <div id="results"></div>
+  <div class="no-match hidden" id="nomatch">
+    <strong>Not finding the right fit?</strong> Tell us what you need and we'll make the introduction personally.
+    Email <a href="mailto:TeamTTC@nacdttc.org?subject=Partner%20introduction%20request">TeamTTC@nacdttc.org</a> and we'll respond the same business day.
+  </div>
+</main>
+
+<footer>
+  Partner Connect is provided by the NACD Texas TriCities Chapter. Partner listings reflect current chapter partnerships.<br>
+  Questions? Contact <a href="mailto:TeamTTC@nacdttc.org">TeamTTC@nacdttc.org</a>.
+</footer>
+
+<script>
+/* =====================================================================
+   PARTNER DATA - EDIT THIS SECTION ONLY
+   To add a partner: copy one block, update the fields, save the file.
+   To remove a partner: delete its block (including the comma after it).
+   tier: "strategic" or "corporate". Strategic always displays first.
+   keywords: lowercase words/phrases members might type. More is better.
+   sizeFocus: which company sizes this partner primarily serves.
+     Options: "private", "middle", "enterprise". List one or more.
+     Partners are NEVER hidden by size. A match adds a "Strong fit for
+     your company size" tag and ranks the partner higher.
+     >>> VERIFY THESE WITH EACH PARTNER - current values are estimates. <<<
+   contactEmail: not displayed on the card. It is cc'd on the
+     "Request an introduction" email so the partner sees the request
+     the moment the chapter team does.
+   ===================================================================== */
+const PARTNERS = [
+  {
+    name: "Baker Botts",
+    tier: "strategic",
+    category: "Corporate Legal",
+    blurb: "Corporate law, activism, litigation, environmental, global projects, intellectual property, redomiciling, and tax.",
+    keywords: ["legal", "lawyer", "counsel", "lawsuit", "litigation", "governance", "sec", "securities", "disclosure", "regulatory", "regulation", "compliance", "contract", "fiduciary", "bylaws", "charter", "investigation", "subpoena", "proxy", "environmental", "intellectual property", "ip", "patent", "trademark", "redomiciling", "redomicile", "tax law", "global projects", "activism defense"],
+    sizeFocus: ["middle", "enterprise"],
+    contactName: "Travis Wofford",
+    contactEmail: "travis.wofford@bakerbotts.com"
+  },
+  {
+    name: "KPMG",
+    tier: "strategic",
+    category: "Audit / Advisory",
+    blurb: "Audit, tax, advisory, risk, technology transformation, infrastructure, ESG, AI, and industry-focused consulting.",
+    keywords: ["audit", "auditor", "financial reporting", "internal controls", "sox", "accounting", "restatement", "audit committee", "risk advisory", "esg", "esg reporting", "controls", "10-k", "financial statements", "tax", "technology transformation", "infrastructure", "ai governance", "risk"],
+    sizeFocus: ["enterprise", "middle"],
+    contactName: "Stephen Dabney",
+    contactEmail: "sdabney@kpmg.com"
+  },
+  {
+    name: "Egon Zehnder",
+    tier: "strategic",
+    category: "Board & Executive Search",
+    blurb: "CEO succession, C-suite recruitment, board composition, director recruitment, leadership assessment, and executive development.",
+    keywords: ["search", "recruit", "succession", "ceo succession", "board seat", "new director", "director search", "board refreshment", "executive search", "assessment", "board evaluation", "talent", "hire", "hiring", "new ceo", "board composition", "c-suite", "leadership assessment", "executive development", "leadership advisory"],
+    sizeFocus: ["enterprise", "middle"],
+    contactName: "Heather O'Keefe",
+    contactEmail: "heather.okeefe@egonzehnder.com"
+  },
+  {
+    name: "Meridian Compensation Partners",
+    tier: "strategic",
+    category: "Compensation",
+    blurb: "Executive pay, incentive plan design, director compensation, pay-for-performance alignment, and compensation governance.",
+    keywords: ["compensation", "comp", "pay", "salary", "bonus", "incentive", "incentive plan", "equity plan", "say on pay", "executive pay", "director pay", "clawback", "peer group", "comp committee", "pay ratio", "severance", "pay for performance", "compensation governance"],
+    sizeFocus: ["enterprise", "middle"],
+    contactName: "David Bixby",
+    contactEmail: "dbixby@meridiancp.com"
+  },
+  {
+    name: "Alvarez & Marsal",
+    tier: "strategic",
+    category: "Restructuring / Activism",
+    blurb: "Turnaround, restructuring, performance improvement, activist response, and transaction advisory.",
+    keywords: ["restructuring", "turnaround", "activist", "activism", "distress", "bankruptcy", "liquidity", "performance improvement", "proxy fight", "hostile", "shareholder activist", "13d", "cost reduction", "interim management", "transaction advisory"],
+    sizeFocus: ["private", "middle", "enterprise"],
+    contactName: "Ron Orsini",
+    contactEmail: "rorsini@alvarezandmarsal.com"
+  },
+  {
+    name: "FGS Global",
+    tier: "strategic",
+    category: "Communications / IR",
+    blurb: "High-stakes communications: corporate reputation, financial communications, transactions, public affairs, crisis management, litigation communications, and stakeholder engagement.",
+    keywords: ["communications", "crisis", "crisis communications", "crisis management", "pr", "media", "press", "investor relations", "ir", "reputation", "announcement", "disclosure communications", "stakeholder", "stakeholder engagement", "narrative", "spokesperson", "public affairs", "litigation communications", "financial communications"],
+    sizeFocus: ["middle", "enterprise"],
+    contactName: "Kelly Kimberly",
+    contactEmail: "kelly.kimberly@fgsglobal.com"
+  },
+  {
+    name: "Global Guardian",
+    tier: "strategic",
+    category: "Corporate Security",
+    blurb: "Duty of care, travel risk management, executive protection, emergency response, medical evacuation, and crisis/security support for organizations with people or assets exposed to risk.",
+    keywords: ["security", "physical security", "executive protection", "travel", "travel risk", "duty of care", "threat", "kidnap", "emergency response", "geopolitical", "evacuation", "medical evacuation", "protection", "safety", "crisis security"],
+    sizeFocus: ["private", "middle", "enterprise"],
+    contactName: "Shannon Scully",
+    contactEmail: "sscully@globalguardian.com"
+  },
+  {
+    name: "Crowe",
+    tier: "corporate",
+    category: "Cyber",
+    blurb: "Cyber risk management: cybersecurity assessments, governance, controls, regulatory compliance, third-party risk, privacy and data protection, IT internal audit, and cyber program maturity.",
+    keywords: ["cyber", "cybersecurity", "ransomware", "breach", "hack", "hacked", "incident", "data breach", "phishing", "cyber risk", "penetration test", "ciso", "cyber disclosure", "malware", "cyber incident", "privacy", "data protection", "third-party risk", "it internal audit", "cyber program"],
+    sizeFocus: ["private", "middle"],
+    contactName: "Erica Garrison",
+    contactEmail: "erica.garrison@crowe.com"
+  },
+  {
+    name: "Pearl Meyer",
+    tier: "corporate",
+    category: "Compensation",
+    blurb: "Executive pay, incentive design, director compensation, succession-related leadership strategy, and compensation governance.",
+    keywords: ["compensation", "comp", "pay", "salary", "bonus", "incentive", "incentive design", "equity plan", "say on pay", "executive pay", "director pay", "comp committee", "compensation governance", "leadership strategy"],
+    sizeFocus: ["private", "middle"],
+    contactName: "Mark Mundey",
+    contactEmail: "mark.mundey@pearlmeyer.com"
+  },
+  {
+    name: "Grant Thornton",
+    tier: "corporate",
+    category: "Audit / Advisory",
+    blurb: "Audit and assurance, tax strategy, risk advisory, business consulting, transaction support, privacy, internal audit, and regulatory compliance.",
+    keywords: ["audit", "auditor", "assurance", "tax", "tax strategy", "accounting", "financial reporting", "internal controls", "internal audit", "advisory", "audit committee", "risk advisory", "business consulting", "transaction support", "privacy", "regulatory compliance"],
+    sizeFocus: ["private", "middle"],
+    contactName: "Tracy Hennesy",
+    contactEmail: "tracy.hennesy@us.gt.com"
+  },
+  {
+    name: "Russell Reynolds",
+    tier: "corporate",
+    category: "Board & Executive Search",
+    blurb: "CEO succession, C-suite recruitment, board effectiveness, director recruitment, leadership assessment, and executive team development.",
+    keywords: ["search", "recruit", "succession", "ceo succession", "board seat", "director search", "executive search", "leadership", "hire", "hiring", "assessment", "board effectiveness", "c-suite", "executive team development", "leadership assessment"],
+    sizeFocus: ["middle", "enterprise"],
+    contactName: "Steve Newton",
+    contactEmail: "steve.newton@russellreynolds.com"
+  },
+  {
+    name: "Hardee Investments",
+    tier: "corporate",
+    category: "Investment Advisory / Valuation / M&A",
+    blurb: "Investment management, wealth planning, corporate and executive financial services, retirement planning, legacy and estate-oriented wealth strategies, and ESOPs.",
+    keywords: ["m&a", "merger", "acquisition", "valuation", "sell", "sale", "divestiture", "deal", "investment", "investment management", "buyer", "due diligence", "fairness opinion", "capital", "exit", "wealth", "wealth planning", "retirement", "retirement planning", "estate", "legacy", "esop", "financial services", "family"],
+    sizeFocus: ["private", "middle"],
+    contactName: "Heather Hardee",
+    contactEmail: "heather.hardee@rbc.com"
+  }
+];
+
+/* Email that receives "Request an introduction" messages */
+const INTRO_EMAIL = "TeamTTC@nacdttc.org";
+
+/* Quick-pick chips shown under the search box */
+const QUICK_TOPICS = [
+  "Cyber incident", "CEO succession", "Executive comp", "Activist investor",
+  "M&A / valuation", "Crisis communications", "Audit committee", "Travel & security risk", "AI oversight"
+];
+
+/* ===================== END OF EDITABLE SECTION ===================== */
+
+const resultsEl = document.getElementById("results");
+const statusEl = document.getElementById("status");
+const noMatchEl = document.getElementById("nomatch");
+const searchEl = document.getElementById("searchbox");
+const chipsEl = document.getElementById("chips");
+const sizeBtns = document.querySelectorAll(".size-btn");
+
+let selectedSize = null;
+
+QUICK_TOPICS.forEach(t => {
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.type = "button";
+  b.textContent = t;
+  b.addEventListener("click", () => { searchEl.value = t; render(t); searchEl.focus(); });
+  chipsEl.appendChild(b);
+});
+
+sizeBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (selectedSize === btn.dataset.size) {
+      selectedSize = null;               /* tap again to clear */
+      btn.classList.remove("active");
+    } else {
+      selectedSize = btn.dataset.size;
+      sizeBtns.forEach(b => b.classList.toggle("active", b === btn));
+    }
+    render(searchEl.value);
+  });
+});
+
+function scorePartner(p, tokens, raw) {
+  let score = 0;
+  const cat = p.category.toLowerCase();
+  p.keywords.forEach(kw => {
+    if (kw.includes(" ")) {
+      if (raw.includes(kw)) score += 3;
+    } else if (tokens.includes(kw)) {
+      score += 2;
+    }
+  });
+  tokens.forEach(t => { if (cat.includes(t) && t.length > 2) score += 2; });
+  return score;
+}
+
+function sizeMatches(p) {
+  return selectedSize && p.sizeFocus && p.sizeFocus.includes(selectedSize);
+}
+
+function cardHTML(p) {
+  const badge = p.tier === "strategic" ? "Strategic" : "Corporate";
+  const fitTag = sizeMatches(p) ? '<span class="fit-tag">Strong fit for your company size</span>' : "";
+  const subject = encodeURIComponent("Partner introduction request: " + p.name);
+  const body = encodeURIComponent(
+    "Hello,\n\nI'm a member of the NACD Texas TriCities Chapter and would like an introduction to " +
+    p.name + " (" + p.category + ").\n\nMy issue, briefly:\n\nBest contact info for me:\n\nThank you."
+  );
+  return `
+  <div class="pcard ${p.tier}">
+    <span class="badge ${p.tier}">${badge}</span>
+    <div class="cat">${p.category}</div>
+    <div class="pname">${p.name}</div>
+    ${fitTag}
+    <div class="blurb">${p.blurb}</div>
+    <div class="contact">Primary contact: <strong>${p.contactName}</strong></div>
+    <div class="actions">
+      <a class="btn primary" href="mailto:${INTRO_EMAIL}?cc=${p.contactEmail}&subject=${subject}&body=${body}">Request an introduction</a>
+    </div>
+    <div class="alt-contact">Or email us directly: <a href="mailto:${INTRO_EMAIL}?subject=${subject}">${INTRO_EMAIL}</a></div>
+  </div>`;
+}
+
+function sortWithinTier(list) {
+  /* Within a tier: size-fit partners first, then by keyword score */
+  return list.sort((a, b) => {
+    const fitA = sizeMatches(a.p !== undefined ? a.p : a) ? 1 : 0;
+    const fitB = sizeMatches(b.p !== undefined ? b.p : b) ? 1 : 0;
+    if (fitA !== fitB) return fitB - fitA;
+    const sA = a.s !== undefined ? a.s : 0;
+    const sB = b.s !== undefined ? b.s : 0;
+    return sB - sA;
+  });
+}
+
+function render(query) {
+  const raw = (query || "").trim().toLowerCase();
+  const tokens = raw.split(/[^a-z0-9&-]+/).filter(Boolean);
+
+  let strategic, corporate;
+  let matched = false;
+
+  if (raw.length > 1) {
+    const scored = PARTNERS.map(p => ({ p, s: scorePartner(p, tokens, raw) }))
+                           .filter(x => x.s > 0);
+    if (scored.length > 0) {
+      matched = true;
+      strategic = sortWithinTier(scored.filter(x => x.p.tier === "strategic")).map(x => x.p);
+      corporate = sortWithinTier(scored.filter(x => x.p.tier === "corporate")).map(x => x.p);
+      statusEl.textContent = "Best matches for your issue";
+    }
+  }
+
+  if (!matched) {
+    strategic = sortWithinTier(PARTNERS.filter(p => p.tier === "strategic").slice());
+    corporate = sortWithinTier(PARTNERS.filter(p => p.tier === "corporate").slice());
+    statusEl.textContent = raw.length > 1 ? "No exact match. All chapter partners:" : "All chapter partners";
+  }
+  noMatchEl.classList.toggle("hidden", !(raw.length > 1 && !matched));
+
+  let html = "";
+  if (strategic.length) {
+    html += `<div class="tier-label strategic">Strategic Partners</div><div class="grid">` +
+            strategic.map(cardHTML).join("") + `</div>`;
+  }
+  if (corporate.length) {
+    html += `<div class="tier-label corporate">Corporate Partners</div><div class="grid">` +
+            corporate.map(cardHTML).join("") + `</div>`;
+  }
+  resultsEl.innerHTML = html;
+}
+
+let debounce;
+searchEl.addEventListener("input", e => {
+  clearTimeout(debounce);
+  debounce = setTimeout(() => render(e.target.value), 180);
+});
+
+render("");
+</script>
+</body>
+</html>
