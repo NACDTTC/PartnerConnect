@@ -280,7 +280,9 @@
    To remove a partner: delete its block (including the comma after it).
    tier: "strategic" or "corporate". Strategic always displays first.
    keywords: lowercase words/phrases members might type. More is better.
-   contactName / contactEmail: the partner's primary contact.
+   contactName / contactEmail: the partner's primary contact. Leave
+     both out until a contact is named; the card will then say that
+     TeamTTC arranges the introduction, and only TeamTTC is emailed.
    contact2Name / contact2Email: the partner's secondary ("copy")
      contact. Leave both out if the partner has only one contact.
    When a member clicks "Request an introduction", TeamTTC is the
@@ -366,11 +368,22 @@ const PARTNERS = [
     contact2Email: "eturasz@globalguardian.com"
   },
   {
+    name: "Accenture",
+    tier: "strategic",
+    category: "Strategy / Technology / AI",
+    blurb: "Business strategy and reinvention, AI and data, technology and cloud modernization, cybersecurity, operations, change management, talent and operating model, and finance consulting.",
+    keywords: ["strategy", "business strategy", "reinvention", "transformation", "digital transformation", "consulting", "management consulting", "ai", "artificial intelligence", "ai oversight", "ai governance", "ai strategy", "generative ai", "gen ai", "data", "data and analytics", "analytics", "technology", "technology strategy", "cloud", "it", "digital", "automation", "cyber", "cybersecurity", "operations", "operating model", "outsourcing", "change management", "talent", "workforce", "customer experience", "supply chain", "finance consulting", "erp", "innovation"],
+    contactName: "Vivek Chidambaram",
+    contactEmail: "Vivek.Chidambaram@accenture.com",
+    contact2Name: "Dannetta Bland",
+    contact2Email: "dannetta.bland@accenture.com"
+  },
+  {
     name: "Crowe",
     tier: "corporate",
-    category: "Cyber",
-    blurb: "Cyber risk management: cybersecurity assessments, governance, controls, regulatory compliance, third-party risk, privacy and data protection, IT internal audit, and cyber program maturity.",
-    keywords: ["cyber", "cybersecurity", "cybersecurity assessment", "ransomware", "breach", "hack", "hacked", "incident", "data breach", "phishing", "cyber risk", "cyber risk management", "penetration test", "ciso", "cyber disclosure", "malware", "cyber incident", "governance", "controls", "regulatory compliance", "privacy", "data protection", "third-party risk", "it internal audit", "internal audit", "cyber program", "cyber program maturity"],
+    category: "Cyber / Audit",
+    blurb: "Audit and assurance, plus cyber risk management: cybersecurity assessments, governance, controls, regulatory compliance, third-party risk, privacy and data protection, IT internal audit, and cyber program maturity.",
+    keywords: ["audit", "auditor", "assurance", "audit and assurance", "audit committee", "financial reporting", "financial statements", "internal controls", "accounting", "cyber", "cybersecurity", "cybersecurity assessment", "ransomware", "breach", "hack", "hacked", "incident", "data breach", "phishing", "cyber risk", "cyber risk management", "penetration test", "ciso", "cyber disclosure", "malware", "cyber incident", "governance", "controls", "regulatory compliance", "privacy", "data protection", "third-party risk", "it internal audit", "internal audit", "cyber program", "cyber program maturity"],
     contactName: "Erica Garrison",
     contactEmail: "erica.garrison@crowe.com",
     contact2Name: "Ben Ilnicki",
@@ -390,11 +403,13 @@ const PARTNERS = [
   {
     name: "Grant Thornton",
     tier: "corporate",
-    category: "Audit / Advisory",
-    blurb: "Audit and assurance, tax strategy, risk advisory, business consulting, transaction support, privacy, internal audit, and regulatory compliance.",
-    keywords: ["audit", "auditor", "assurance", "audit and assurance", "tax", "tax strategy", "accounting", "financial reporting", "internal controls", "internal audit", "advisory", "audit committee", "risk advisory", "business consulting", "consulting", "transaction support", "privacy", "regulatory compliance"],
-    contactName: "Tracy Hennesy",
-    contactEmail: "tracy.hennesy@us.gt.com"
+    category: "Business Transformation / Advisory",
+    blurb: "Business transformation and advisory, AI-enabled business change, cyber and operational resilience, geopolitical response, M&A integration and value realization, and private and PE-backed company governance.",
+    keywords: ["transformation", "business transformation", "advisory", "business advisory", "ai", "artificial intelligence", "ai-enabled", "ai oversight", "ai governance", "business change", "change management", "cyber", "cybersecurity", "cyber resilience", "operational resilience", "resilience", "business continuity", "geopolitical", "geopolitical risk", "geopolitical response", "tariffs", "supply chain", "m&a", "merger", "acquisition", "integration", "m&a integration", "post-merger integration", "value realization", "value creation", "synergies", "private company", "private equity", "pe", "pe-backed", "portfolio company", "private company governance", "governance", "tax", "risk advisory", "consulting", "transaction support", "regulatory compliance"],
+    contactName: "Sable Waters",
+    contactEmail: "sable.waters@us.gt.com",
+    contact2Name: "Tracy Hennesy",
+    contact2Email: "tracy.hennesy@us.gt.com"
   },
   {
     name: "Russell Reynolds",
@@ -417,6 +432,15 @@ const PARTNERS = [
     contactEmail: "heather.hardee@rbc.com",
     contact2Name: "Will Hardee",
     contact2Email: "will.hardee@rbc.com"
+  },
+  {
+    name: "Jackson Walker",
+    tier: "corporate",
+    category: "Corporate Legal",
+    blurb: "Texas-based full-service law firm: corporate and M&A, securities, corporate governance, trial and appellate litigation, energy and environmental, antitrust, tax, labor and employment, and bankruptcy.",
+    keywords: ["legal", "lawyer", "counsel", "law firm", "lawsuit", "litigation", "trial", "appellate", "corporate law", "governance", "corporate governance", "sec", "securities", "disclosure", "m&a", "merger", "acquisition", "deal", "energy", "oil and gas", "environmental", "antitrust", "tax", "tax law", "labor", "employment", "labor and employment", "bankruptcy", "real estate", "texas", "fiduciary", "director liability", "compliance", "regulatory", "texas stock exchange", "redomicile", "redomiciling"],
+    contactName: "Emily Leitch",
+    contactEmail: "eleitch@jw.com"
   }
 ];
 
@@ -468,15 +492,19 @@ function cardHTML(p) {
     p.name + " (" + p.category + ").\n\nMy issue, briefly:\n\nBest contact info for me:\n\nThank you."
   );
 
-  /* cc both the primary and (if present) secondary partner contact */
-  const ccList = [p.contactEmail];
-  if (p.contact2Email) ccList.push(p.contact2Email);
-  const cc = encodeURIComponent(ccList.join(","));
+  /* cc the primary and (if present) secondary partner contact */
+  const ccList = [p.contactEmail, p.contact2Email].filter(Boolean);
+  const ccParam = ccList.length ? "cc=" + encodeURIComponent(ccList.join(",")) + "&" : "";
 
-  const contactBlock = p.contact2Name
-    ? `<div class="contact">Primary contact: <strong>${p.contactName}</strong><br>` +
-      `Secondary contact: <strong>${p.contact2Name}</strong></div>`
-    : `<div class="contact">Primary contact: <strong>${p.contactName}</strong></div>`;
+  let contactBlock;
+  if (!p.contactName) {
+    contactBlock = `<div class="contact">Introductions arranged by <strong>TeamTTC</strong></div>`;
+  } else if (p.contact2Name) {
+    contactBlock = `<div class="contact">Primary contact: <strong>${p.contactName}</strong><br>` +
+      `Secondary contact: <strong>${p.contact2Name}</strong></div>`;
+  } else {
+    contactBlock = `<div class="contact">Primary contact: <strong>${p.contactName}</strong></div>`;
+  }
 
   return `
   <div class="pcard ${p.tier}">
@@ -486,7 +514,7 @@ function cardHTML(p) {
     <div class="blurb">${p.blurb}</div>
     ${contactBlock}
     <div class="actions">
-      <a class="btn primary" href="mailto:${INTRO_EMAIL}?cc=${cc}&subject=${subject}&body=${body}">Request an introduction</a>
+      <a class="btn primary" href="mailto:${INTRO_EMAIL}?${ccParam}subject=${subject}&body=${body}">Request an introduction</a>
     </div>
     <div class="alt-contact">Or email us directly: <a href="mailto:${INTRO_EMAIL}?subject=${subject}">${INTRO_EMAIL}</a></div>
   </div>`;
